@@ -1,0 +1,305 @@
+/* ==========================================================
+   Origin & Ember Roasters | style.css
+   Mobile-first: base styles are for phones, and the
+   @media (min-width) blocks at the bottom add larger layouts.
+   ========================================================== */
+
+/* ---------- 1. Design tokens (edit colours and fonts here) ---------- */
+:root {
+  --cream: #faf7f2;
+  --sand: #f0e8dc;          /* a deeper tint of cream for alternate sections */
+  --espresso: #1c1411;      /* text, hero, footer */
+  --mocha: #4a3525;         /* brew guide, secondary text */
+  --ember: #d95d39;         /* terracotta accent: buttons, highlights */
+  --line: #e0d5c5;
+  --muted: #d9cfc2;         /* soft cream for text on dark backgrounds */
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --header-h: 64px;
+}
+
+/* ---------- 2. Reset and base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h); /* keeps anchor targets below the sticky bar */
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  line-height: 1.6;
+  color: var(--espresso);
+  background: var(--cream);
+}
+
+h1, h2, h3 {
+  margin: 0 0 0.5em;
+  font-family: var(--serif);
+  font-weight: 700;
+  line-height: 1.1;
+}
+h1 { font-size: clamp(2.6rem, 10vw, 5.5rem); letter-spacing: -0.03em; }
+h2 { font-size: clamp(1.9rem, 6vw, 3rem); letter-spacing: -0.02em; }
+h3 { font-size: 1.25rem; }
+
+p { margin: 0 0 1em; }
+a { color: inherit; }
+
+/* Visible keyboard focus everywhere */
+:focus-visible { outline: 3px solid var(--ember); outline-offset: 3px; }
+
+/* Less motion for people who ask for it */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* ---------- 3. Layout helpers ---------- */
+.container { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+.section { padding-block: 4.5rem; }
+.section--sand { background: var(--sand); }
+.section--mocha { background: var(--mocha); color: var(--cream); }
+.section-head { max-width: 38rem; margin-bottom: 2rem; }
+
+/* ---------- 4. Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.6rem;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+/* Espresso text on terracotta keeps the label easy to read */
+.btn--primary { background: var(--ember); color: var(--espresso); }
+.btn--primary:hover { background: var(--espresso); color: var(--cream); }
+.btn--ghost { border-color: var(--muted); color: var(--cream); }
+.btn--ghost:hover { background: var(--cream); color: var(--espresso); }
+
+/* Choice buttons: used by the roast filter and the box builder */
+.chip {
+  padding: 0.6rem 1.15rem;
+  border: 1.5px solid var(--mocha);
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--mocha);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.chip:hover { border-color: var(--espresso); color: var(--espresso); }
+.chip[aria-pressed="true"] { background: var(--espresso); border-color: var(--espresso); color: var(--cream); }
+
+/* ---------- 5. Navbar ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+}
+.nav { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-h); }
+.logo { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; }
+
+/* Hamburger button: three bars that turn into an X when open */
+.menu-toggle {
+  display: grid;
+  place-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.menu-toggle span { display: block; width: 24px; height: 2px; background: var(--espresso); transition: transform 0.2s, opacity 0.2s; }
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile menu: a panel under the header, shown when script.js adds .is-open */
+.nav-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0.5rem 1.25rem 1.5rem;
+  list-style: none;
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+}
+.nav-menu.is-open { display: block; }
+.nav-menu a:not(.btn) { display: block; padding: 0.75rem 0; font-weight: 600; text-decoration: none; }
+.nav-menu a:not(.btn):hover { color: var(--ember); }
+.nav-menu .btn { margin-top: 0.5rem; }
+
+/* ---------- 6. Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: 5rem 4.5rem;
+  color: var(--cream);
+  background: var(--espresso);
+}
+/* One flat terracotta disc, half off-screen: the "ember" */
+.hero::after {
+  content: "";
+  position: absolute;
+  top: -9rem;
+  right: -11rem;
+  width: 26rem;
+  height: 26rem;
+  border-radius: 50%;
+  background: var(--ember);
+}
+.hero .container { position: relative; z-index: 1; }
+.hero h1 { max-width: 12ch; }
+.lead { max-width: 32rem; font-size: 1.15rem; color: var(--muted); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+.hero .btn--primary:hover { background: var(--cream); color: var(--espresso); }
+
+/* ---------- 7. Coffee catalog ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.count { margin: 1rem 0 1.5rem; font-size: 0.9rem; color: var(--mocha); }
+
+.catalog { display: grid; gap: 1.25rem; }
+.card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.card[hidden] { display: none; } /* needed because .card sets display */
+
+/* The top block takes its colour from the roast level */
+.card-top { padding: 1.5rem 1.25rem; min-height: 8rem; display: flex; flex-direction: column; justify-content: flex-end; }
+.card-top h3 { margin: 0 0 0.15rem; font-size: 1.5rem; }
+.card-top p { margin: 0; font-size: 0.9rem; font-weight: 600; }
+.card[data-roast="light"] .card-top  { background: #dfb98a; color: var(--espresso); }
+.card[data-roast="medium"] .card-top { background: #8a5a36; color: var(--cream); }
+.card[data-roast="dark"] .card-top   { background: var(--espresso); color: var(--cream); }
+
+.card-body { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; padding: 1.25rem; }
+.card-body p { margin: 0; color: var(--mocha); }
+.card-body .price { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; color: var(--espresso); }
+
+/* ---------- 8. Subscription box builder ---------- */
+.builder { display: grid; gap: 2rem; }
+.option-group { margin-bottom: 1.75rem; }
+.option-group h3 { margin-bottom: 0.75rem; font-size: 1.1rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+/* In the builder, the chosen option uses the terracotta accent */
+.builder .chip[aria-pressed="true"] { background: var(--ember); border-color: var(--ember); color: var(--espresso); }
+
+.summary { padding: 1.75rem; color: var(--cream); background: var(--espresso); border-radius: 12px; }
+.summary h3 { font-size: 1.5rem; }
+.summary dl { margin: 0 0 1.5rem; }
+.row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.65rem 0; border-bottom: 1px solid rgba(250, 247, 242, 0.18); }
+.row dt { color: var(--muted); }
+.row dd { margin: 0; font-weight: 600; text-align: right; }
+.row--total { border-bottom: 0; padding-top: 1rem; }
+.row--total dt { color: var(--cream); font-weight: 600; }
+.row--total dd { font-family: var(--serif); font-size: 1.9rem; line-height: 1; color: var(--ember); }
+.summary .btn { width: 100%; }
+.summary-note { margin: 1rem 0 0; font-size: 0.9rem; color: var(--muted); }
+.summary-note:empty { display: none; }
+
+/* ---------- 9. Brew guide tabs ---------- */
+.tablist { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+.tab {
+  padding: 0.7rem 1.3rem;
+  border: 1.5px solid rgba(250, 247, 242, 0.45);
+  border-radius: 4px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--cream);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.tab:hover { border-color: var(--cream); }
+.tab[aria-selected="true"] { background: var(--ember); border-color: var(--ember); color: var(--espresso); }
+
+.panel { display: grid; gap: 2rem; }
+.panel[hidden] { display: none; }
+.specs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 0; }
+.specs dt { font-size: 0.9rem; color: var(--muted); }
+.specs dd { margin: 0; font-family: var(--serif); font-size: 1.4rem; font-weight: 700; }
+.steps { margin: 0; padding-left: 1.4rem; max-width: 34rem; }
+.steps li { margin-bottom: 0.75rem; padding-left: 0.4rem; }
+.steps li::marker { font-weight: 700; color: var(--ember); }
+
+/* ---------- 10. Footer ---------- */
+.site-footer { padding-top: 3.5rem; color: var(--muted); background: var(--espresso); }
+.footer-grid { display: grid; gap: 1.75rem; }
+.footer-title { margin-bottom: 0.4rem; font-family: var(--serif); font-size: 1.15rem; font-weight: 700; color: var(--cream); }
+.site-footer a { color: var(--cream); }
+.site-footer a:hover { color: var(--ember); }
+.copyright { margin: 2.5rem auto 0; padding-block: 1.25rem; font-size: 0.85rem; border-top: 1px solid rgba(250, 247, 242, 0.18); }
+
+/* ==========================================================
+   Larger screens
+   ========================================================== */
+
+/* Tablets */
+@media (min-width: 40rem) {
+  .catalog { grid-template-columns: repeat(2, 1fr); }
+  .panel { grid-template-columns: 1fr 1fr; align-items: start; }
+  .specs { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1.4fr 1fr 1.2fr; }
+}
+
+/* Desktop: inline menu, 3-column catalog, builder beside its summary */
+@media (min-width: 56rem) {
+  .menu-toggle { display: none; }
+
+  /* Both selectors, so the mobile ".is-open" rule cannot override this */
+  .nav-menu,
+  .nav-menu.is-open {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    position: static;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .nav-menu a:not(.btn) { padding: 0.25rem 0; }
+  .nav-menu .btn { margin: 0; padding: 0.6rem 1.25rem; }
+
+  .hero { padding-block: 8rem 6rem; }
+  .hero::after { top: -6rem; right: -6rem; width: 36rem; height: 36rem; }
+  .section { padding-block: 6rem; }
+  .catalog { grid-template-columns: repeat(3, 1fr); }
+  .builder { grid-template-columns: 1.3fr 1fr; align-items: start; gap: 3rem; }
+  .summary { position: sticky; top: calc(var(--header-h) + 1.5rem); }
+}
+
+/* ==========================================================
+   Confirmation modal (created by script.js)
+   ========================================================== */
+.modal {
+  width: min(90vw, 26rem);
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  color: var(--espresso);
+  background: var(--cream);
+}
+.modal::backdrop { background: rgba(28, 20, 17, 0.65); }
+.modal-body { padding: 2rem 1.75rem 1.75rem; }
+.modal-total { margin-bottom: 1.5rem; font-family: var(--serif); font-size: 1.9rem; font-weight: 700; color: var(--mocha); }
+.modal .btn { width: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .modal[open] { animation: modal-in 0.2s ease; }
+}
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}

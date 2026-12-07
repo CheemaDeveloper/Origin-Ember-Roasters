@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Origin &amp; Ember Roasters | Small-batch coffee, delivered fresh</title>
+  <meta name="description" content="Small-batch specialty coffee roasted to order. Browse our roasts, build a subscription box and learn to brew it well.">
+  <meta name="theme-color" content="#1C1411">
+  <!-- Styles and behaviour live in separate files (keep all three in one folder) -->
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+
+  <!-- ===== 1. NAVBAR =====
+       The button toggles the menu on phones (see script.js). -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="logo" href="#top">Origin &amp; Ember</a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#coffee">Our coffee</a></li>
+        <li><a href="#subscribe">Subscribe</a></li>
+        <li><a href="#brew">Brew guide</a></li>
+        <li><a class="btn btn--primary" href="#subscribe">Build your box</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== 2. HERO ===== -->
+    <section class="hero">
+      <div class="container">
+        <h1>Roasted this week. At your door by Friday.</h1>
+        <p class="lead">We roast in small batches and ship within 48 hours, so every cup tastes the way the farmer and our roaster intended.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#subscribe">Build your box</a>
+          <a class="btn btn--ghost" href="#coffee">Browse the roasts</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. FILTERABLE CATALOG =====
+         Each card has data-roast="light | medium | dark".
+         The filter buttons in script.js show or hide cards using that value. -->
+    <section class="section" id="coffee">
+      <div class="container">
+        <div class="section-head">
+          <h2>Six coffees, roasted to order</h2>
+          <p>Pick a roast level to narrow the list. Prices are per 250g bag.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter by roast level">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All roasts</button>
+          <button class="chip" type="button" data-filter="light" aria-pressed="false">Light</button>
+          <button class="chip" type="button" data-filter="medium" aria-pressed="false">Medium</button>
+          <button class="chip" type="button" data-filter="dark" aria-pressed="false">Dark</button>
+        </div>
+        <p class="count" id="catalog-count" aria-live="polite">Showing all 6 coffees</p>
+
+        <div class="catalog">
+          <article class="card" data-roast="light">
+            <div class="card-top"><h3>Ethiopia Guji</h3><p>Light roast</p></div>
+            <div class="card-body">
+              <p>Blueberry, jasmine and wild honey.</p>
+              <p class="price">$19</p>
+            </div>
+          </article>
+          <article class="card" data-roast="light">
+            <div class="card-top"><h3>Kenya Nyeri</h3><p>Light roast</p></div>
+            <div class="card-body">
+              <p>Blackcurrant, pink grapefruit and brown sugar.</p>
+              <p class="price">$21</p>
+            </div>
+          </article>
+          <article class="card" data-roast="medium">
+            <div class="card-top"><h3>Colombia Huila</h3><p>Medium roast</p></div>
+            <div class="card-body">
+              <p>Red apple, caramel and cocoa nib.</p>
+              <p class="price">$18</p>
+            </div>
+          </article>
+          <article class="card" data-roast="medium">
+            <div class="card-top"><h3>Guatemala Antigua</h3><p>Medium roast</p></div>
+            <div class="card-body">
+              <p>Milk chocolate, orange zest and toasted almond.</p>
+              <p class="price">$18</p>
+            </div>
+          </article>
+          <article class="card" data-roast="dark">
+            <div class="card-top"><h3>Sumatra Mandheling</h3><p>Dark roast</p></div>
+            <div class="card-body">
+              <p>Dark chocolate, cedar and molasses.</p>
+              <p class="price">$19</p>
+            </div>
+          </article>
+          <article class="card" data-roast="dark">
+            <div class="card-top"><h3>Ember House Blend</h3><p>Dark roast</p></div>
+            <div class="card-body">
+              <p>Smoked sugar, walnut and black cherry.</p>
+              <p class="price">$17</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4. SUBSCRIPTION BOX BUILDER =====
+         Each choice button has data-group and data-value.
+         script.js reads the pressed buttons and updates the summary. -->
+    <section class="section section--sand" id="subscribe">
+      <div class="container">
+        <div class="section-head">
+          <h2>Build your box</h2>
+          <p>Choose how you like it and we will handle the rest. The more often you order, the more you save: 5% monthly, 10% every 2 weeks, 15% weekly. Pause or cancel any time.</p>
+        </div>
+
+        <div class="builder">
+          <div class="options">
+            <div class="option-group" role="group" aria-labelledby="size-title">
+              <h3 id="size-title">Bag size</h3>
+              <div class="chips">
+                <button class="chip" type="button" data-group="size" data-value="250g" aria-pressed="true">250g</button>
+                <button class="chip" type="button" data-group="size" data-value="500g" aria-pressed="false">500g</button>
+                <button class="chip" type="button" data-group="size" data-value="1kg" aria-pressed="false">1kg</button>
+              </div>
+            </div>
+
+            <div class="option-group" role="group" aria-labelledby="grind-title">
+              <h3 id="grind-title">Grind type</h3>
+              <div class="chips">
+                <button class="chip" type="button" data-group="grind" data-value="Whole bean" aria-pressed="true">Whole bean</button>
+                <button class="chip" type="button" data-group="grind" data-value="Espresso" aria-pressed="false">Espresso</button>
+                <button class="chip" type="button" data-group="grind" data-value="Filter" aria-pressed="false">Filter</button>
+                <button class="chip" type="button" data-group="grind" data-value="French press" aria-pressed="false">French press</button>
+              </div>
+            </div>
+
+            <div class="option-group" role="group" aria-labelledby="freq-title">
+              <h3 id="freq-title">Delivery frequency</h3>
+              <div class="chips">
+                <button class="chip" type="button" data-group="frequency" data-value="Every week" aria-pressed="false">Every week</button>
+                <button class="chip" type="button" data-group="frequency" data-value="Every 2 weeks" aria-pressed="true">Every 2 weeks</button>
+                <button class="chip" type="button" data-group="frequency" data-value="Every month" aria-pressed="false">Every month</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live order summary (numbers are filled in by script.js) -->
+          <aside class="summary" aria-label="Order summary">
+            <h3>Your box</h3>
+            <dl>
+              <div class="row"><dt>Bag size</dt><dd id="sum-size"></dd></div>
+              <div class="row"><dt>Grind</dt><dd id="sum-grind"></dd></div>
+              <div class="row"><dt>Delivery</dt><dd id="sum-frequency"></dd></div>
+              <div class="row"><dt>Price</dt><dd id="sum-subtotal"></dd></div>
+              <div class="row"><dt>Subscriber saving</dt><dd id="sum-saving"></dd></div>
+              <div class="row row--total"><dt>Total per delivery</dt><dd id="sum-total" aria-live="polite"></dd></div>
+            </dl>
+            <button class="btn btn--primary" type="button" id="start-box">Start my subscription</button>
+            <p class="summary-note" id="start-note" role="status"></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. BREW GUIDE (3 tabs) ===== -->
+    <section class="section section--mocha" id="brew">
+      <div class="container">
+        <div class="section-head">
+          <h2>Brew it well at home</h2>
+          <p>Three methods, with the numbers we use in our own kitchen.</p>
+        </div>
+
+        <div class="tablist" role="tablist" aria-label="Brew methods">
+          <button class="tab" role="tab" id="tab-pour" aria-controls="panel-pour" aria-selected="true">Pour over</button>
+          <button class="tab" role="tab" id="tab-press" aria-controls="panel-press" aria-selected="false" tabindex="-1">French press</button>
+          <button class="tab" role="tab" id="tab-espresso" aria-controls="panel-espresso" aria-selected="false" tabindex="-1">Espresso</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-pour" aria-labelledby="tab-pour">
+          <dl class="specs">
+            <div><dt>Ratio</dt><dd>20g to 320g</dd></div>
+            <div><dt>Water</dt><dd>94°C</dd></div>
+            <div><dt>Grind</dt><dd>Medium-fine</dd></div>
+            <div><dt>Time</dt><dd>3 minutes</dd></div>
+          </dl>
+          <ol class="steps">
+            <li>Rinse the paper filter with hot water, then discard the water.</li>
+            <li>Add the coffee and pour 40g of water. Wait 30 seconds for it to bloom.</li>
+            <li>Pour in slow circles until the scale reads 320g, finishing by 2:00.</li>
+            <li>Let it drain fully, swirl the server and serve.</li>
+          </ol>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-press" aria-labelledby="tab-press" hidden>
+          <dl class="specs">
+            <div><dt>Ratio</dt><dd>30g to 450g</dd></div>
+            <div><dt>Water</dt><dd>96°C</dd></div>
+            <div><dt>Grind</dt><dd>Coarse</dd></div>
+            <div><dt>Time</dt><dd>4 minutes</dd></div>
+          </dl>
+          <ol class="steps">
+            <li>Add the coffee to a warm press and pour in all the water at once.</li>
+            <li>Stir gently, then rest the lid on top without pressing.</li>
+            <li>After 4 minutes, press the plunger down slowly.</li>
+            <li>Pour right away so the coffee does not over-extract.</li>
+          </ol>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-espresso" aria-labelledby="tab-espresso" hidden>
+          <dl class="specs">
+            <div><dt>Ratio</dt><dd>18g in, 36g out</dd></div>
+            <div><dt>Water</dt><dd>93°C</dd></div>
+            <div><dt>Grind</dt><dd>Fine</dd></div>
+            <div><dt>Time</dt><dd>25 to 30 seconds</dd></div>
+          </dl>
+          <ol class="steps">
+            <li>Dose 18g into the basket and level the surface.</li>
+            <li>Tamp evenly with firm, level pressure.</li>
+            <li>Start the shot and stop at 36g of liquid.</li>
+            <li>Taste it. Sour means grind finer, bitter means grind coarser.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== 6. FOOTER (placeholder contact details) ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-title">Origin &amp; Ember Roasters</p>
+        <p>Small-batch coffee, roasted to order and shipped within 48 hours.</p>
+      </div>
+      <div>
+        <p class="footer-title">Explore</p>
+        <p><a href="#coffee">Our coffee</a><br><a href="#subscribe">Subscribe</a><br><a href="#brew">Brew guide</a></p>
+      </div>
+      <div>
+        <p class="footer-title">Visit the roastery</p>
+        <p>18 Foundry Lane, Your City<br>Open Wed to Sun, 8am to 3pm<br><a href="mailto:hello@originember.example">hello@originember.example</a></p>
+      </div>
+    </div>
+    <p class="copyright container">© 2026 Origin &amp; Ember Roasters. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
